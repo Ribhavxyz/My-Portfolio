@@ -1,0 +1,9 @@
+_shot*.png
+_phase*.png
+_check.js
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+node_modules/
