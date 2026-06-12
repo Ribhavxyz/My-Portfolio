@@ -843,7 +843,9 @@ gsap.ticker.add(() => {
     roughness: 0.18, metalness: 0.85,
     emissive: 0x140A28, emissiveIntensity: 0.6
   }));
+  
   roadPrem.rotation.x = -Math.PI / 2; roadPrem.position.copy(roadBasic.position); roadPrem.position.y = 0.005; scene.add(roadPrem);
+  const gPrem = new THREE.Group(); scene.add(gPrem);   // ← moved up so buildReflectionStreaks can use it
 
   /* wet-asphalt reflection streaks — long thin emissive ribbons running along z */
   (function buildReflectionStreaks() {
@@ -976,8 +978,7 @@ gsap.ticker.add(() => {
   attachCarFx(carSleek, { shadowW: 3.0, shadowL: 5.4, glowColor: 0xB44FFF, glowOpacity: 0.28, glowW: 3.4, glowL: 6, shadowOpacity: 0.78 });
 
   /* ---------- STATE 3: premium night drive ---------- */
-  const gPrem = new THREE.Group(); scene.add(gPrem);
-
+  
   /* neon road streaks — fast-moving light beams in lanes */
   for (let i = 0; i < 38; i++) {
     const col = [0x00F5FF, 0xB44FFF, 0xFF2D78, 0xF5FF00][i % 4];
